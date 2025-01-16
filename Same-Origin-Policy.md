@@ -11,3 +11,7 @@ Since Same Origin policy is enforced by the web browser, a common solution is to
 
 ### Others
 There are other possible work-arounds as well, such as JSONP, but they're generally historical and not recommended.
+
+## See Also
+- [myquery CORS](https://github.com/JeffersonLab/myquery?tab=readme-ov-file#cors)
+- [Tomcat CORS Filter Source](https://github.com/apache/tomcat/blob/main/java/org/apache/catalina/filters/CorsFilter.java)
