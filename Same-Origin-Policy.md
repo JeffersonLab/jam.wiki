@@ -6,8 +6,12 @@ The Same Origin Policy applies to more than just JavaScript data APIs (for examp
 ## Remote Data API Solutions
 
 ### Proxy
-Since the Same Origin Policy is enforced by the web browser, a common solution is to update the app that is attempting to consume data from a remote source to instead consume from a local proxy endpoint (create a new Servlet in Java for example).  This way, the request to the remote data API is actually coming from the local server side, and Same Origin no longer applies.  This is probably the most flexible solution as it doesn't require the remote data API to do anything. 
+A common solution is to use either a server-level proxy or app-level proxy to ensure requests are actually always made to the same shared origin.
 
+#### App-level
+Update the app that is attempting to consume data from a remote source to instead consume from a local proxy endpoint (create a new Servlet in Java for example).  This way, the request to the remote data API is actually coming from the local server side, and Same Origin no longer applies.  This is probably the most flexible solution as it doesn't require the remote data API to do anything. 
+
+#### Server-level
 Often apps are hosted on the same origin behind a proxy for organizational purposes anyways, and in this case Same Origin is side-stepped, for example the many apps on ace.jlab.org.  This scenario is slightly different than the in-app proxy approach (custom Servlet) in that it is often environment specific (production vs development).  In production, relying on a shared HAProxy such as ace.jlab.org, is ideal (though not always possible for all related apps to be behind same proxy server).  However, when developing and testing, this shared proxy scenario must be recreated, even for localhost.
 
 ### CORS
