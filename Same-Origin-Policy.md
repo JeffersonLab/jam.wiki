@@ -1,0 +1,13 @@
+## Overview
+The [Same Origin Policy](https://en.wikipedia.org/wiki/Same-origin_policy) built into web browsers is a security constraint that prevents scripts running in a web browser from making requests to URLs that have a different host or port than the running script came from.  This constraint is overly restrictive in many scenarios, and specifically when a public web data API is shared. 
+
+## Public Data API Solutions
+
+### Proxy
+Since Same Origin policy is enforced by the web browser, a common solution is to update the app that is attempting to consume data to include a proxy endpoint.  This way, the request to the remote data API is actually coming from the server side, and Same Origin no longer applies.  This is probably the most flexible solution as it doesn't require the public data API to do anything.
+
+### CORS
+[Cross Origin Resource Sharing (CORS)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) is a way to bypass the same origin policy. However, it requires the remote host of the data API to participate, so doesn't apply if you don't control it and it isn't set up to allow all origins / your origin.
+
+### Others
+There are other possible work-arounds as well, such as JSONP, but they're generally historical and not recommended.
