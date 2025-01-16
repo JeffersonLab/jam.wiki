@@ -17,7 +17,7 @@ Often apps are hosted on the same origin behind a proxy for organizational purpo
 ### CORS
 [Cross Origin Resource Sharing (CORS)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) is a way to bypass the same origin policy. However, it requires the remote host with the data API to participate, so doesn't apply if you don't control it and it isn't set up to allow all origins / your origin.
 
-Tomcat provides a built-in Servlet Filter for CORS.  Wildfly/Undertow does not.   CORS is deceptively complicated and confusing, and keeping with security best practices restrictions should probably be lifted as narrowly as possible.  This suggests the simplest thing of `ALLOW_ORIGINS: *` is probably best avoided.
+Tomcat provides a built-in Servlet Filter for CORS.  Wildfly/Undertow does not.   CORS is deceptively complicated and confusing, and keeping with security best practices restrictions should probably be lifted as narrowly as possible.  This suggests the simplest thing of `ALLOW_ORIGINS: *` is probably best avoided, in production at least.
 
 ### Others
 There are other possible work-arounds as well, such as JSONP, but they're generally historical and not recommended.
