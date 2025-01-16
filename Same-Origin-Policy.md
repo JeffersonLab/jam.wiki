@@ -6,9 +6,9 @@ The Same Origin Policy applies to more than just JavaScript data APIs (for examp
 ## Remote Data API Solutions
 
 ### Proxy
-Since the Same Origin Policy is enforced by the web browser, a common solution is to update the app that is attempting to consume data from a remote source to instead consume from a local proxy endpoint.  This way, the request to the remote data API is actually coming from the local server side, and Same Origin no longer applies.  This is probably the most flexible solution as it doesn't require the remote data API to do anything.  
+Since the Same Origin Policy is enforced by the web browser, a common solution is to update the app that is attempting to consume data from a remote source to instead consume from a local proxy endpoint (create a new Servlet in Java for example).  This way, the request to the remote data API is actually coming from the local server side, and Same Origin no longer applies.  This is probably the most flexible solution as it doesn't require the remote data API to do anything. 
 
-Often apps are hosted on the same origin behind a proxy for organizational purposes anyways, and in this case Same Origin is side-stepped, for example the many apps on ace.jlab.org.  
+Often apps are hosted on the same origin behind a proxy for organizational purposes anyways, and in this case Same Origin is side-stepped, for example the many apps on ace.jlab.org.  This scenario is slightly different than the in-app proxy approach (custom Servlet) in that it is often environment specific (production vs development).
 
 ### CORS
 [Cross Origin Resource Sharing (CORS)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) is a way to bypass the same origin policy. However, it requires the remote host with the data API to participate, so doesn't apply if you don't control it and it isn't set up to allow all origins / your origin.
