@@ -6,7 +6,7 @@ The [Same Origin Policy](https://en.wikipedia.org/wiki/Same-origin_policy) built
 ## Remote Data API Solutions
 
 ### Proxy
-Since Same Origin policy is enforced by the web browser, a common solution is to update the app that is attempting to consume data to include a proxy endpoint.  This way, the request to the remote data API is actually coming from the server side, and Same Origin no longer applies.  This is probably the most flexible solution as it doesn't require the remote data API to do anything.
+Since Same Origin policy is enforced by the web browser, a common solution is to update the app that is attempting to consume data from a remote source to instead consume from a local proxy endpoint.  This way, the request to the remote data API is actually coming from the local server side, and Same Origin no longer applies.  This is probably the most flexible solution as it doesn't require the remote data API to do anything.
 
 ### CORS
 [Cross Origin Resource Sharing (CORS)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) is a way to bypass the same origin policy. However, it requires the remote host with the data API to participate, so doesn't apply if you don't control it and it isn't set up to allow all origins / your origin.
