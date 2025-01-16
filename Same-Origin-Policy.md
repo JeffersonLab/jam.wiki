@@ -13,7 +13,11 @@ Often apps are hosted on the same origin behind a proxy for organizational purpo
 ### CORS
 [Cross Origin Resource Sharing (CORS)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) is a way to bypass the same origin policy. However, it requires the remote host with the data API to participate, so doesn't apply if you don't control it and it isn't set up to allow all origins / your origin.
 
-In production, relying on a shared HAProxy such as ace.jlab.org, is ideal (though not always possible for all related apps to be behind same proxy server).  However, when developing and testing, this shared proxy scenario must be recreated, even for localhost.  Three common possibilities: (1)  You could spin up a Container for the remote service, but then would also need to spin up a Container with HAProxy or similar as well to allow sharing of the same port.  (2) It may be easier to create a local proxy endpoint in the app to avoid the Container complexity.  (3) Otherwise, perhaps a test server (acctest.acc.jlab.org) could be configured with CORS to allow from any. 
+In production, relying on a shared HAProxy such as ace.jlab.org, is ideal (though not always possible for all related apps to be behind same proxy server).  However, when developing and testing, this shared proxy scenario must be recreated, even for localhost.  Three common possibilities: 
+
+ 1. You could spin up a Container for the remote service, but then would also need to spin up a Container with HAProxy or similar as well to allow sharing of the same port.  
+ 2. Create a proxy endpoint directly in the app - then either use container for remote service or a fixed test server like acctest.acc.jlab.org.
+ 3. Configure a fixed test server such as acctest.acc.jlab.org to use CORS allow from any. 
 
 ### Others
 There are other possible work-arounds as well, such as JSONP, but they're generally historical and not recommended.
