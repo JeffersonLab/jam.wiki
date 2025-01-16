@@ -1,5 +1,5 @@
 ## Overview
-The [Same Origin Policy](https://en.wikipedia.org/wiki/Same-origin_policy) built into web browsers is a security constraint that prevents scripts running in a web browser from making requests to URLs that have a different host or port than the running script came from.  This constraint is overly restrictive in many scenarios, and specifically when a remote web data API is shared. 
+The [Same Origin Policy](https://en.wikipedia.org/wiki/Same-origin_policy) built into web browsers is a security constraint that prevents scripts running in a web browser from making requests to URLs that have a different host or port than the running script came from.  This constraint is overly restrictive in many scenarios, and specifically when a remote web data API is intended to be shared. 
 
 **Note**: The Same Origin Policy applies to more than just JavaScript data APIs (for example: web fonts). However we're mostly concerned with web data APIs.
 
