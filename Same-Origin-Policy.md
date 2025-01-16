@@ -17,7 +17,9 @@ Often apps are hosted on the same origin behind a proxy for organizational purpo
 ### CORS
 [Cross Origin Resource Sharing (CORS)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) is a way to bypass the same origin policy. However, it requires the remote host with the data API to participate, so doesn't apply if you don't control it and it isn't already set up to allow all origins / your origin.
 
-Tomcat provides a built-in Servlet Filter for CORS.  Wildfly/Undertow does not.  Wildfly does come with RestEasy JAX-RS lib, which provides a ContainerRequestFilter, but that isn't compatible with a typical javax.servlet.Filter, so is only relevant if you are using JAX-RS for the endpoint you want to add CORS on.   CORS is complicated and confusing, and keeping with security best practices restrictions should probably be lifted as narrowly as possible.  This suggests the simplest thing of `ALLOW_ORIGINS: *` is probably best avoided, in production at least.  Or, if the special `*` is used, should probably be applied very narrowly to specific paths, which complicates configuration.
+Tomcat provides a built-in Servlet Filter for CORS.  Wildfly/Undertow does not.  Wildfly does come with RestEasy JAX-RS lib, which provides a ContainerRequestFilter, but that isn't compatible with a typical javax.servlet.Filter, so is only relevant if you are using JAX-RS for the endpoint you want to add CORS on.   It's also possible to create your own custom Filter, or configure Wildfly/Undertow to send specific headers.  However, take a look at the [Tomcat CORS Filter Source](https://github.com/apache/tomcat/blob/main/java/org/apache/catalina/filters/CorsFilter.java) and you'll see it isn't simple in the general case at least.
+
+CORS is complicated and confusing, and keeping with security best practices restrictions should probably be lifted as narrowly as possible.  This suggests the simplest thing of `ALLOW_ORIGINS: *` is probably best avoided, in production at least.  Or, if the special `*` is used, should probably be applied very narrowly to specific paths, which complicates configuration.
 
 ### Others
 There are other possible work-arounds as well, such as JSONP, but they're generally historical and not recommended.
@@ -31,4 +33,3 @@ The solution for working around the Same Origin Policy may differ in production 
 
 ## See Also
 - [myquery CORS](https://github.com/JeffersonLab/myquery?tab=readme-ov-file#cors)
-- [Tomcat CORS Filter Source](https://github.com/apache/tomcat/blob/main/java/org/apache/catalina/filters/CorsFilter.java)
