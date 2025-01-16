@@ -8,19 +8,20 @@ The Same Origin Policy applies to more than just JavaScript data APIs (for examp
 ### Proxy
 Since the Same Origin Policy is enforced by the web browser, a common solution is to update the app that is attempting to consume data from a remote source to instead consume from a local proxy endpoint (create a new Servlet in Java for example).  This way, the request to the remote data API is actually coming from the local server side, and Same Origin no longer applies.  This is probably the most flexible solution as it doesn't require the remote data API to do anything. 
 
-Often apps are hosted on the same origin behind a proxy for organizational purposes anyways, and in this case Same Origin is side-stepped, for example the many apps on ace.jlab.org.  This scenario is slightly different than the in-app proxy approach (custom Servlet) in that it is often environment specific (production vs development).
+Often apps are hosted on the same origin behind a proxy for organizational purposes anyways, and in this case Same Origin is side-stepped, for example the many apps on ace.jlab.org.  This scenario is slightly different than the in-app proxy approach (custom Servlet) in that it is often environment specific (production vs development).  In production, relying on a shared HAProxy such as ace.jlab.org, is ideal (though not always possible for all related apps to be behind same proxy server).  However, when developing and testing, this shared proxy scenario must be recreated, even for localhost.
 
 ### CORS
 [Cross Origin Resource Sharing (CORS)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) is a way to bypass the same origin policy. However, it requires the remote host with the data API to participate, so doesn't apply if you don't control it and it isn't set up to allow all origins / your origin.
 
-In production, relying on a shared HAProxy such as ace.jlab.org, is ideal (though not always possible for all related apps to be behind same proxy server).  However, when developing and testing, this shared proxy scenario must be recreated, even for localhost.  Three common possibilities: 
-
- 1. You could spin up a Container for the remote service, but then would also need to spin up a Container with HAProxy or similar as well to allow sharing of the same port.  
- 2. Create a proxy endpoint directly in the app - then either use container for remote service or a fixed test server like acctest.acc.jlab.org.
- 3. Configure a fixed test server such as acctest.acc.jlab.org to use CORS allow from any. 
-
 ### Others
 There are other possible work-arounds as well, such as JSONP, but they're generally historical and not recommended.
+
+## Environment Considerations
+The solution for working around the Same Origin Policy may differ in production vs development environments.  In production, relying on a shared proxy server such as HAProxy is ideal.  However, in this case, app development needs a separate solution.  Possibilities:
+
+ 1. In development create a proxy endpoint directly in the app - then either use a container for the remote service or a fixed test server like acctest.acc.jlab.org.  This is the most flexible as it doesn't matter where the remote is.
+ 2. You could spin up a Container with HAProxy or similar to allow sharing of the same port.  Then for the remote service, either use a fixed server (such as acctest.acc.jlab.org) or spin up a Container.  This has the advantage of most closely matching production, unless in production the two apps aren't behind the same proxy, in which case this would only solve development scenario.
+ 3. Configure a fixed server such as acctest.acc.jlab.org to use CORS allow from any.   Could be done in production too, but that has security implications so seems less good.
 
 ## See Also
 - [myquery CORS](https://github.com/JeffersonLab/myquery?tab=readme-ov-file#cors)
