@@ -1,6 +1,6 @@
 # Overview
 The operations directives for each facility requires operators to consult the JLab Authorization Manager (JAM) app at the beginning of each shift. 
- Further, changes made to authorization during an operations period are expected to be communicated to operations staff directly.  However, for defense in depth, additional automated notification mechanisms are in place.  When various events occur in the app both emails and logbook entries are used to notify users.  This page summarizes how this works for the three classes of interested parties: Authorization Watchers, Admins, and Verification Teams.
+ Further, changes made to authorization during an operations period are expected to be communicated to operations staff directly.  However, for defense in depth, additional automated notification mechanisms are in place.  When various events occur in the app both emails and logbook entries are used to notify users.  This page summarizes how this works for the three classes of interested parties: Authorization Watchers, Verification Teams, and Admins.
 
 # Email
 ## Authorization Watchers
@@ -22,6 +22,13 @@ Watchers receive an email:
 
 **Note C**: to avoid a ton of emails it's best to AVOID letting control verifications expire.  Historically mccops isn't notified of upcoming control verification expirations explicitly since it's indirectly covered by authorization postings.  At the moment we don't ensure authorization expirations come before verification expirations (https://github.com/JeffersonLab/jam/issues/6).  If we did, then this would be a mute point.  Though to be fair, it'll be difficult to guarantee a verifier doesn't go in an change an expiration such that it expires before an operations authorization expiration.  In that case, we could automatically adjust the operations expiration as well I suppose.
 
+## Verification Teams
+Receive an email:
+ - When a verification they are responsible for expires
+ - When a verification they are responsible for is about to expire (1 week in advance)
+ 
+**NOTE**: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
+
 ## Admins
 Receive an email:
  - When any verification is downgraded explicitly
@@ -29,13 +36,6 @@ Receive an email:
  - When any verification is about to expire (1 week in advance)
  - When any operations authorization expires
  - When any operations authorization is about to expire (1 week in advance)
-
-## Verification Teams
-Receive an email:
- - When a verification they are responsible for expires
- - When a verification they are responsible for is about to expire (1 week in advance)
- 
-**NOTE**: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
 
 # Logbook Entries
 An elog entry is created whenever a new Authorization is explicitly created by an authorizer (but not with an automated revocation) and includes a screenshot of the authorization.  At the moment they always go in elog.   Going forward, will this need to be configurable as to which logbook to go in?
