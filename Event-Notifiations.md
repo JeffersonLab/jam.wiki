@@ -1,0 +1,35 @@
+# Overview
+When various events occur in the app both emails and logbook entries are used to notify users.  This page summarizes how this works for the three classes of interested parties: Authorization Watchers, Admins, and Verification Teams.
+
+# Email
+## Watchers
+Receive an email:
+- When any operations authorization is posted, which includes:
+  * When an authorizer saves a new facility operations authorization
+  * When any operations authorization expires
+  * When any operations authorization is revoked due to a credited control verification explicit downgrade
+  * When any operations authorization is revoked due to a credited control verification expiration
+- When any operations authorization is about to expire (1 week in advance), and includes:
+  * Authorizer facility operations authorization expiration is upcoming
+  * Verifier control verification expiration is upcoming (this isn't included at the moment, see Note C)
+- Note A: Hard coded for mccops right now, will be configurable going forward to allow any specified JLab user (or group account like mccops) to be assigned based on Facility and Operations Type.
+- Note B: to avoid a flurry of emails the check sends a single email if possible which includes a list of all the notifications.   Check is performed each time someone views the authorization in the web app, plus a scheduled check is run each night (Midnight I think).
+- Note C: to avoid a ton of emails it's best to AVOID letting control verifications expire.  Historically mccops isn't notified of upcoming control verification expirations explicitly since it's indirectly covered by authorization postings.  At the moment we don't ensure authorization expirations come before verification expirations (https://github.com/JeffersonLab/jam/issues/6).  If we did, then this would be a mute point.  Though to be fair, it'll be difficult to guarantee a verifier doesn't go in an change an expiration such that it expires before an operations authorization expiration.  In that case, we could automatically adjust the operations expiration as well I suppose.
+
+## Admins
+Receive an email:
+ - When any verification is downgraded explicitly
+ - When any verification expires 
+ - When any verification is about to expire (1 week in advance)
+ - When any operations authorization expires
+ - When any operations authorization is about to expire (1 week in advance)
+
+## Verification Teams
+Receive an email:
+ - When a verification they are responsible for expires
+ - When a verification they are responsible for is about to expire (1 week in advance)
+ - NOTE: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
+
+# Logbook Entries
+An elog entry is created whenever a new Authorization is explicitly created by an authorizer (but not with an automated revoction) and includes a screenshot of the authorization.  At the moment they always go in elog.   Going forward, will this need to be configurable as to which logbook to go in?
+An elog entry is also created whenever a Control Verification is explicitly downgraded.  This is not handled the same as a new explicit Authorization elog at the moment, but maybe should be.  It just sends some text indicating a downgrade occured.
