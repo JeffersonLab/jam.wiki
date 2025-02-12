@@ -6,7 +6,7 @@ The operations directives for each facility requires operators to consult the JL
 ## Authorization Watchers
 Generally watchers are the facility operators, which may differ by facility and operations type (RF vs BEAM).
 
-Watchers receive an email:
+Watchers receive an email when authorization changes or are about to change including:
 - When any operations authorization is posted, which includes:
   * When an authorizer saves a new facility operations authorization
   * When any operations authorization expires
@@ -24,7 +24,7 @@ Watchers receive an email:
 **Note C**: to avoid a ton of emails it's best to AVOID letting control verifications expire.  Historically mccops isn't notified of upcoming control verification expirations explicitly since it's indirectly covered by authorization postings.  At the moment we don't ensure authorization expirations come before verification expirations (https://github.com/JeffersonLab/jam/issues/6).  If we did, then this would be a mute point.  Though to be fair, it'll be difficult to guarantee a verifier doesn't go in an change an expiration such that it expires before an operations authorization expiration.  In that case, we could automatically adjust the operations expiration as well I suppose.
 
 ## Verification Teams
-Receive an email:
+Receive an email when verifications they are responsible for are downgraded including:
  - When a verification they are responsible for expires
  - When a verification they are responsible for is about to expire (1 week in advance)
  - When a verification they are responsible for is revoked because of an assigned component readiness signoff downgrade
@@ -32,7 +32,7 @@ Receive an email:
 **NOTE**: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
 
 ## Admins
-Receive an email:
+Receive an email when verifications or authorizations are downgraded including:
  - When any verification is downgraded explicitly
  - When any verification expires 
  - When any verification is revoked due to an assigned component readiness signoff downgrade
