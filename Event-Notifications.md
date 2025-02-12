@@ -31,7 +31,8 @@ Receive an email:
 Receive an email:
  - When a verification they are responsible for expires
  - When a verification they are responsible for is about to expire (1 week in advance)
- - NOTE: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
+ 
+**NOTE**: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
 
 # Logbook Entries
 An elog entry is created whenever a new Authorization is explicitly created by an authorizer (but not with an automated revoction) and includes a screenshot of the authorization.  At the moment they always go in elog.   Going forward, will this need to be configurable as to which logbook to go in?
