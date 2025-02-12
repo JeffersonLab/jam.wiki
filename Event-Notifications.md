@@ -4,7 +4,7 @@ The operations directives for each facility requires operators to consult the JL
 
 # Email
 ## Authorization Watchers
-Generally watchers are the operations staff, which may differ by facility and operations type (RF vs BEAM).
+Generally watchers are the facility operators, which may differ by facility and operations type (RF vs BEAM).
 
 Watchers receive an email:
 - When any operations authorization is posted, which includes:
