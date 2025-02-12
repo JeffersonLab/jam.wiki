@@ -35,6 +35,7 @@ Receive an email:
 Receive an email:
  - When any verification is downgraded explicitly
  - When any verification expires 
+ - When any verification is revoked due to an assigned component readiness signoff downgrade
  - When any verification is about to expire (1 week in advance)
  - When any operations authorization expires
  - When any operations authorization is about to expire (1 week in advance)
