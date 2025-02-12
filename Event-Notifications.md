@@ -6,7 +6,7 @@ The operations directives for each facility requires operators to consult the JL
 ## Authorization Watchers
 Generally watchers are the facility operators, which may differ by facility and operations type (RF vs BEAM).
 
-Watchers receive an email when authorization changes or are about to change including:
+Watchers receive an email when authorization changes or are about to change (expire) including:
 - When any operations authorization is posted, which includes:
   * When an authorizer saves a new facility operations authorization
   * When any operations authorization expires
