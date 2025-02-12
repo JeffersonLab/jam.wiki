@@ -1,5 +1,5 @@
 # Overview
-The operations procedure for each facility requires operators to consult the JLab Authorization Manager (JAM) app at the beginning of each shift. 
+The operations directives for each facility requires operators to consult the JLab Authorization Manager (JAM) app at the beginning of each shift. 
  Further, changes made to authorization during a run period are expected to be communicated to operations staff directly.  However, for defense in depth additional notification mechanisms are in place.  When various events occur in the app both emails and logbook entries are used to notify users.  This page summarizes how this works for the three classes of interested parties: Authorization Watchers, Admins, and Verification Teams.
 
 # Email
