@@ -27,6 +27,7 @@ Watchers receive an email:
 Receive an email:
  - When a verification they are responsible for expires
  - When a verification they are responsible for is about to expire (1 week in advance)
+ - When a verification they are responsible for is revoked because of an assigned component readiness signoff downgrade
  
 **NOTE**: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
 
