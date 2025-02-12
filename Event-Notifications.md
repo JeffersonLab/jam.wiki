@@ -12,9 +12,12 @@ Receive an email:
 - When any operations authorization is about to expire (1 week in advance), and includes:
   * Authorizer facility operations authorization expiration is upcoming
   * Verifier control verification expiration is upcoming (this isn't included at the moment, see Note C)
-- Note A: Hard coded for mccops right now, will be configurable going forward to allow any specified JLab user (or group account like mccops) to be assigned based on Facility and Operations Type.
-- Note B: to avoid a flurry of emails the check sends a single email if possible which includes a list of all the notifications.   Check is performed each time someone views the authorization in the web app, plus a scheduled check is run each night (Midnight I think).
-- Note C: to avoid a ton of emails it's best to AVOID letting control verifications expire.  Historically mccops isn't notified of upcoming control verification expirations explicitly since it's indirectly covered by authorization postings.  At the moment we don't ensure authorization expirations come before verification expirations (https://github.com/JeffersonLab/jam/issues/6).  If we did, then this would be a mute point.  Though to be fair, it'll be difficult to guarantee a verifier doesn't go in an change an expiration such that it expires before an operations authorization expiration.  In that case, we could automatically adjust the operations expiration as well I suppose.
+
+**Note A**: Hard coded for mccops right now, will be configurable going forward to allow any specified JLab user (or group account like mccops) to be assigned based on Facility and Operations Type.
+
+**Note B**: to avoid a flurry of emails the check sends a single email if possible which includes a list of all the notifications.   Check is performed each time someone views the authorization in the web app, plus a scheduled check is run each night (Midnight).
+
+**Note C**: to avoid a ton of emails it's best to AVOID letting control verifications expire.  Historically mccops isn't notified of upcoming control verification expirations explicitly since it's indirectly covered by authorization postings.  At the moment we don't ensure authorization expirations come before verification expirations (https://github.com/JeffersonLab/jam/issues/6).  If we did, then this would be a mute point.  Though to be fair, it'll be difficult to guarantee a verifier doesn't go in an change an expiration such that it expires before an operations authorization expiration.  In that case, we could automatically adjust the operations expiration as well I suppose.
 
 ## Admins
 Receive an email:
