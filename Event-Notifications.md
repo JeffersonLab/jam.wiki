@@ -3,7 +3,7 @@ The operations directives for each facility requires operators to consult the JL
  Further, changes made to authorization during an operations period are expected to be communicated to operations staff directly.  However, for defense in depth, additional automated notification mechanisms are in place.  When various events occur in the app both emails and logbook entries are used to notify users.  This page summarizes how this works for the three classes of interested parties: Authorization Watchers, Admins, and Verification Teams.
 
 # Email
-## Watchers
+## Authorization Watchers
 Generally watchers are the operations staff, which may differ by facility and operations type (RF vs BEAM).
 
 Watchers receive an email:
