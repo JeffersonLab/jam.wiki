@@ -12,6 +12,7 @@ Watchers receive an email:
   * When any operations authorization expires
   * When any operations authorization is revoked due to a credited control verification explicit downgrade
   * When any operations authorization is revoked due to a credited control verification expiration
+  * When any operations authorization is revoked due to a credited control component readiness signoff downgrade
 - When any operations authorization is about to expire (1 week in advance), and includes:
   * Authorizer facility operations authorization expiration is upcoming
   * Verifier control verification expiration is upcoming (this isn't included at the moment, see Note C)
