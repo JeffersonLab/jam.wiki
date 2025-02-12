@@ -38,5 +38,5 @@ Receive an email:
 **NOTE**: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
 
 # Logbook Entries
-An elog entry is created whenever a new Authorization is explicitly created by an authorizer (but not with an automated revoction) and includes a screenshot of the authorization.  At the moment they always go in elog.   Going forward, will this need to be configurable as to which logbook to go in?
+An elog entry is created whenever a new Authorization is explicitly created by an authorizer (but not with an automated revocation) and includes a screenshot of the authorization.  At the moment they always go in elog.   Going forward, will this need to be configurable as to which logbook to go in?
 An elog entry is also created whenever a Control Verification is explicitly downgraded.  This is not handled the same as a new explicit Authorization elog at the moment, but maybe should be.  It just sends some text indicating a downgrade occured.
