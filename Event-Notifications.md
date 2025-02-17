@@ -40,6 +40,8 @@ Receive an email when verifications or authorizations are downgraded or about to
  - When any operations authorization expires
  - When any operations authorization is about to expire (1 week in advance)
 
+**Note**: For Facility Managers they only receive emails for their Facility, whereas Admins get notifiations for ALL facilities.
+
 # Logbook Entries
 An elog entry is created whenever a new Authorization is explicitly created by an authorizer (but not with an automated revocation) and includes a screenshot of the authorization.  At the moment they always go in elog.   Going forward, will this need to be configurable as to which logbook to go in?
 An elog entry is also created whenever a Control Verification is explicitly downgraded.  This is not handled the same as a new explicit Authorization elog at the moment, but maybe should be.  It just sends some text indicating a downgrade occured.
