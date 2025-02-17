@@ -31,7 +31,7 @@ Receive an email when verifications they are responsible for are downgraded or a
  
 **NOTE**: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
 
-## Admins
+## Admins and Facilities Managers
 Receive an email when verifications or authorizations are downgraded or about to expire including:
  - When any verification is downgraded explicitly
  - When any verification expires 
