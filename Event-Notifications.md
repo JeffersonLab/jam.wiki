@@ -27,8 +27,8 @@ An authorization has an elog entry automatically generated upon being posted.  T
 |                                                                | Watcher | Verifier | Manager   | Admin |         
 |----------------------------------------------------------------|---------|----------|-----------|-------|                    
 | Operation authorization expired                                | X       |          | X         | X     |
-| Operation authorization revoked due to verification downgrade  | X       |          | X         | X     |
 | Operation authorization revoked due to verification expiration | X       | X        | X         | X     |
+| Operation authorization revoked due to verification downgrade  | X       |          | X         | X     |
 | Operation authorization revoked due to component downgrade     | X       | X        | X         | X     |
 
 **Whom is notified of an upcoming authorization permission reduction due to expiration?**
