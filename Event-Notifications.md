@@ -38,7 +38,7 @@ An authorization has an elog entry automatically generated upon being posted.  T
 
 - **Note A**: Watchers and Manager notifications are limited to their associated Facility
 - **Note B**: Verifier notifications are limited to their associated verifications
-- **Note C**: With the above model downgrades, expirations, and upcoming expirations of verifications that do not reduce the current authorization do NOT generate an email.
+- **Note C**: Downgrades, expirations, and upcoming expirations of verifications that do not reduce the current authorization do NOT generate an email.
 
 ## Authorization Watchers
 Generally watchers are the facility operators, which may differ by facility and operations type (RF vs BEAM).
