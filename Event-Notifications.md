@@ -3,6 +3,35 @@ The operations directives for each facility requires operators to consult the JL
  Further, changes made to authorization during an operations period are expected to be communicated to operations staff directly.  However, for defense in depth, additional automated notification mechanisms are in place.  When various events occur in the app both emails and logbook entries are used to notify users.  This page summarizes how this works for the four roles: Authorization Watchers, Verification Teams, Facility Managers, and Admins.
 
 # Email
+
+**Whom is notified when authorizer posts a new authorization?**
+
+|                                    | Watcher | Verifier | Manager   | Admin |  
+|------------------------------------|---------|----------|-----------|-------|
+| Authorizer posts new authorization | X       |          |           |       |
+
+
+**Whom is notified when an automated authorization permission reduction is posted?**
+  
+|                                                                | Watcher | Verifier | Manager   | Admin |         
+|----------------------------------------------------------------|---------|----------|-----------|-------|                    
+| Operation authorization expired                                | X       |          | [B]       | X     |
+| Operation authorization revoked due to verification downgrade  | X       | [A]      | [B]       | X     |
+| Operation authorization revoked due to verification expiration | X       | [A]      | [B]       | X     |
+| Operation authorization revoked due to component downgrade     | X       | [A]      | [B]       | X     |
+
+**Whom is notified of an upcoming authorization permission reduction due to expiration?**
+|                                                                            | Watcher | Verifier | Manager   | Admin |         
+|----------------------------------------------------------------------------|---------|----------|-----------|-------|                    
+| Upcoming operation authorization expiration                                |         |          | [B]       | X     |
+| Upcoming operation authorization revocation due to verification expiration |         | [A]      | [B]       | X     |
+
+- [A] Only when the operation authorization depends on a credited control the verifier is responsible for
+- [B] Only when the operation authorization is for the Manager's Facility
+
+
+**Note**: With the above model downgrades, expirations, and upcoming expirations of verifications that do not reduce the current authorization do NOT generate an email.
+
 ## Authorization Watchers
 Generally watchers are the facility operators, which may differ by facility and operations type (RF vs BEAM).
 
