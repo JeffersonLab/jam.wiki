@@ -3,7 +3,7 @@ The operations directives for each facility requires operators to consult the JL
  Further, changes made to authorization during an operations period are expected to be communicated to operations staff directly.  However, for defense in depth, additional automated notification mechanisms are in place.  When various events occur in the app logbook entries and emails are used to notify users.  This page summarizes how this works for the four roles: Authorization Watchers, Verification Teams, Facility Managers, and Admins.
 
 # Logbook Entries
-An elog entry is created whenever a new Authorization is posted.  The ways in which this can happen include:
+An elog entry is created automatically whenever a new Authorization is posted.  The ways in which this can happen include:
  - An authorizer (generally a Facility Director or designated deputy/backup) posts a new authorization
  - A new authorization is automatically posted with reduced permissions
      - due to an authorizer's operation permission expiration
@@ -11,7 +11,7 @@ An elog entry is created whenever a new Authorization is posted.  The ways in wh
      - due to a verifier's explicit control verification downgrade
      - due to a control verification component downgrade
 
-An authorization has an elog entry automatically generated upon being posted.  The log entry includes a screenshot of the authorization.  The logbook the entry is associated with is determined based on the Facility (configurable).
+The automated log entry includes a screenshot of the authorization.  The logbook the entry is associated with is determined based on the Facility (configurable).
 
 # Email
 
