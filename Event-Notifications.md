@@ -39,7 +39,7 @@ An authorization has an elog entry automatically generated upon being posted.  T
 - **Note A**: Watchers and Manager notifications are limited to their associated Facility and Watchers are further limited to associated Operations Type
 - **Note B**: Verifier notifications are limited to their associated verifications
 - **Note C**: Downgrades, expirations, and upcoming expirations of verifications that do not reduce the current authorization do NOT generate an email.
-- **Note D**: Upcoming Expiration Notifications are only sent once: 1 week from the expiration date. Notably, users aren't spammed every night with a reminder.
+- **Note D**: Upcoming Expiration Notifications are only sent once: 1 week from the expiration date. Notably, users are NOT spammed every night with a reminder.
 
 ## Authorization Watchers
 Generally watchers are the facility operators, which may differ by facility and operations type (RF vs BEAM).
