@@ -39,7 +39,7 @@ An authorization has an elog entry automatically generated upon being posted.  T
 - **Note A**: Watchers and Manager notifications are limited to their associated Facility and Watchers are further limited to associated Operations Type
 - **Note B**: Verifier notifications are limited to their associated verifications
 - **Note C**: Downgrades, expirations, and upcoming expirations of verifications that do not reduce the current authorization do NOT generate an email.
-- **Note D**: Upcoming Expiration Notifications are only sent once: 1 week from the expiration date. Notably, users are NOT spammed every night with a reminder.
+- **Note D**: Upcoming Expiration Notifications are only sent once: 1 week from the expiration date (at midnight of the 7th preceding day). Notably, users are NOT spammed every night with a reminder.
 - **Note E**: Expiration is handled lazily: an expiration check is performed on every request to the app Authorization page.  This guarantees that the correct status is returned in the response, but it is non-optimal performance wise as the check is frequently executed.  A more performant, yet more complicated (read: buggy) approach requires starting and managing timers for each and every item that can expire.  Alternatively if we could fix the time of day of all items that expire to be the same this could be optimized to a single fixed scheduled timer (but I don't think we can restrict time of day of expirations).  The midnight scheduled expiration email check is related, but insufficient.
 
 ## Authorization Watchers
