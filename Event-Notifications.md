@@ -48,6 +48,6 @@ An elog entry is created whenever a new Authorization is posted.  The ways in wh
  - A new authorization is automatically posted with reduced permissions
      - due to a director's operation expiration
      - due to a verifier's explicit control downgrade
-     - due to a verification control expiration
+     - due to a verifier's control expiration
 
 An authorization has an elog entry automatically generated upon being posted.  The log entry includes a screenshot of the authorization.  The logbook the entry is associated with is determined based on the Facility (configurable).
