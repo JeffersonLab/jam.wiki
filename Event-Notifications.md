@@ -29,18 +29,24 @@ Receive an email when verifications they are responsible for are downgraded or a
  - When a verification they are responsible for is about to expire (1 week in advance)
  - When a verification they are responsible for is revoked because of an assigned component readiness signoff downgrade
  
-**NOTE**: When explicitly downgraded they don't recieve an email because presumbly they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
+**NOTE**: When explicitly downgraded they don't receive an email because presumably they are the ones who explicitly downgraded it (they're the only ones who can make changes, except admin. If admin does it for some reason they'll need to send a more personal email to Verification Team anyways explaining why).
 
 ## Admins and Facility Managers
-Receive an email when verifications or authorizations are downgraded or about to expire including:
- - When any verification is downgraded explicitly
- - When any verification expires 
- - When any verification is revoked due to an assigned component readiness signoff downgrade
- - When any verification is about to expire (1 week in advance)
- - When any operations authorization expires
- - When any operations authorization is about to expire (1 week in advance)
+Receive an email when verifications or authorizations are downgraded or about to expire.  This includes:
 
-**Note**: For Facility Managers they only receive emails for their Facility, whereas Admins get notifiations for ALL facilities.
+Reduced Permission Notifications:
+ - When any Director operations authorization expires
+ - When any control verification is downgraded explicitly
+ - When any control verification expires 
+ - When any control verification is revoked due to an assigned component readiness signoff downgrade
+
+Upcoming Expiration Notifications:
+ - When any verification is about to expire
+ - When any operations authorization is about to expire
+
+**Note**: For Facility Managers they only receive emails for their Facility, whereas Admins get notifications for ALL facilities.
+
+**Note**: Upcoming Expiration Notifications are only sent once: 1 week from the expiration date.  Notably, users aren't spammed every night with a reminder.
 
 # Logbook Entries
 An elog entry is created whenever a new Authorization is posted.  The ways in which this can happen include:
