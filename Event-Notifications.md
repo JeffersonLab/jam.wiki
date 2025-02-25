@@ -25,22 +25,20 @@ An authorization has an elog entry automatically generated upon being posted.  T
   
 |                                                                | Watcher | Verifier | Manager   | Admin |         
 |----------------------------------------------------------------|---------|----------|-----------|-------|                    
-| Operation authorization expired                                | X       |          | [B]       | X     |
-| Operation authorization revoked due to verification downgrade  | X       | [A]      | [B]       | X     |
-| Operation authorization revoked due to verification expiration | X       | [A]      | [B]       | X     |
-| Operation authorization revoked due to component downgrade     | X       | [A]      | [B]       | X     |
+| Operation authorization expired                                | X       |          | X         | X     |
+| Operation authorization revoked due to verification downgrade  | X       | X        | X         | X     |
+| Operation authorization revoked due to verification expiration | X       | X        | X         | X     |
+| Operation authorization revoked due to component downgrade     | X       | X        | X         | X     |
 
 **Whom is notified of an upcoming authorization permission reduction due to expiration?**
 |                                                                            | Watcher | Verifier | Manager   | Admin |         
 |----------------------------------------------------------------------------|---------|----------|-----------|-------|                    
-| Upcoming operation authorization expiration                                |         |          | [B]       | X     |
-| Upcoming operation authorization revocation due to verification expiration |         | [A]      | [B]       | X     |
+| Upcoming operation authorization expiration                                |         |          | X         | X     |
+| Upcoming operation authorization revocation due to verification expiration |         | X        | X         | X     |
 
-- [A] Only when the operation authorization depends on a credited control the verifier is responsible for
-- [B] Only when the operation authorization is for the Manager's Facility
-
-
-**Note**: With the above model downgrades, expirations, and upcoming expirations of verifications that do not reduce the current authorization do NOT generate an email.
+- **Note A**: Watchers and Manager notifications are limited to their associated Facility
+- **Note B**: Verifier notifications are limited to their associated verifications
+- **Note C**: With the above model downgrades, expirations, and upcoming expirations of verifications that do not reduce the current authorization do NOT generate an email.
 
 ## Authorization Watchers
 Generally watchers are the facility operators, which may differ by facility and operations type (RF vs BEAM).
