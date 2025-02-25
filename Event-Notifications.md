@@ -36,7 +36,7 @@ An authorization has an elog entry automatically generated upon being posted.  T
 | Upcoming operation authorization expiration                                |         |          | X         | X     |
 | Upcoming operation authorization revocation due to verification expiration |         | X        | X         | X     |
 
-- **Note A**: Watchers and Manager notifications are limited to their associated Facility
+- **Note A**: Watchers and Manager notifications are limited to their associated Facility and Watchers are further limited to associated Operations Type
 - **Note B**: Verifier notifications are limited to their associated verifications
 - **Note C**: Downgrades, expirations, and upcoming expirations of verifications that do not reduce the current authorization do NOT generate an email.
 
