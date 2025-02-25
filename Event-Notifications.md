@@ -44,7 +44,7 @@ Receive an email when verifications or authorizations are downgraded or about to
 
 # Logbook Entries
 An elog entry is created whenever a new Authorization is posted.  The ways in which this can happen include:
- - An authorizer posts a new authorization
+ - An authorizer (Facility Director) posts a new authorization
  - A new authorization is automatically posted with reduced permissions
      - due to a director's operation expiration
      - due to a verifier's explicit control downgrade
