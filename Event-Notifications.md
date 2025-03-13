@@ -19,7 +19,7 @@ The automated log entry includes a screenshot of the authorization.  The logbook
 
 |                                    | Watcher | Verifier | Manager   | Admin |  
 |------------------------------------|---------|----------|-----------|-------|
-| Authorizer posts new authorization | X       |          |           |       |
+| Authorizer posts new authorization | X       |          | X         | X     |
 
 
 **Whom is notified when an automated authorization permission reduction is posted?**
@@ -28,7 +28,7 @@ The automated log entry includes a screenshot of the authorization.  The logbook
 |----------------------------------------------------------------|---------|----------|-----------|-------|                    
 | Operation authorization expired                                | X       |          | X         | X     |
 | Operation authorization revoked due to verification expiration | X       | X        | X         | X     |
-| Operation authorization revoked due to verification downgrade  | X       |          | X         | X     |
+| Operation authorization revoked due to verification downgrade  | X       | X        | X         | X     |
 | Operation authorization revoked due to component downgrade     | X       | X        | X         | X     |
 
 **Whom is notified of an upcoming authorization permission reduction due to expiration?**
